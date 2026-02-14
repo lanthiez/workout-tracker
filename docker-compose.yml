@@ -3,7 +3,7 @@ version: '3.8'
 services:
   backend:
     build: ./server
-    image: ghcr.io/${GITHUB_REPOSITORY_OWNER}/workout-tracker-backend:latest
+    image: ghcr.io/lanthiez/workout-tracker/backend:latest
     ports:
       - "8000:8000"
     volumes:
@@ -15,7 +15,7 @@ services:
       context: ./client
       args:
         VITE_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
-    image: ghcr.io/${GITHUB_REPOSITORY_OWNER}/workout-tracker-frontend:latest
+    image: ghcr.io/lanthiez/workout-tracker/frontend:latest
     ports:
       - "80:80"
     depends_on:
